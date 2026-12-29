@@ -19,7 +19,6 @@ footer a:hover {
     text-decoration: underline;
 }
 
-
 .more {
     font-family: "Segoe Print", "Comic Sans MS", cursive;
     font-size: medium;
@@ -42,4 +41,125 @@ footer a:hover {
     right: 12px;
     font-size: 16px;
     }
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ---- ---- ---- ---- */
+
+/* EIGENE ZEICHNUNG IN FIGMA ERSTELLEN; FOLGENDES IST EIN PLATZHALTER */
+
+/* Piano component */
+
+.pysin-piano-stage,
+.pysin-piano-stage * {
+    box-sizing: border-box;
+}
+
+.pysin-piano-stage {
+    --white-key-width: clamp(24px, 7vw, 64px);
+    --white-key-height: clamp(130px, 25vw, 220px);
+    --black-key-width: calc(var(--white-key-width) * 0.58);
+    --black-key-height: calc(var(--white-key-height) * 0.62);
+
+    width: 100%;
+    display: grid;
+    place-items: center;
+}
+
+/* Keyboard structure */
+
+.pysin-piano__bed {
+    position: relative;
+    width: calc(var(--white-key-width) * 8);
+}
+
+.pysin-piano__white-keys {
+    display: flex;
+}
+
+/* General key properties */
+
+.pysin-piano__key {
+    display: block;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* White keys */
+
+.pysin-piano__white {
+    flex: 0 0 var(--white-key-width);
+    height: var(--white-key-height);
+
+    background: #fff;
+    border: 1px solid #222;
+    border-radius: 2px 1px 3px 1px;
+
+    transition: transform 90ms ease-out;
+}
+
+.pysin-piano__white.is-pressed {
+    transform: translateY(5px);
+}
+
+/* Black keys */
+
+.pysin-piano__black-keys {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.pysin-piano__black {
+    position: absolute;
+    top: 0;
+
+    width: var(--black-key-width);
+    height: var(--black-key-height);
+
+    background: #222;
+    border: 1px solid #222;
+    border-radius: 1px 2px 1px 3px;
+
+    transform: translateX(-50%);
+    transition: transform 90ms ease-out;
+
+    pointer-events: auto;
+}
+
+.pysin-piano__black.is-pressed {
+    transform: translateX(-50%) translateY(5px);
+}
+
+/* Black key positioning */
+
+.pysin-piano__black[data-position="1"] {
+    left: calc(var(--white-key-width) * 1);
+}
+
+.pysin-piano__black[data-position="2"] {
+    left: calc(var(--white-key-width) * 2);
+}
+
+.pysin-piano__black[data-position="4"] {
+    left: calc(var(--white-key-width) * 4);
+}
+
+.pysin-piano__black[data-position="5"] {
+    left: calc(var(--white-key-width) * 5);
+}
+
+.pysin-piano__black[data-position="6"] {
+    left: calc(var(--white-key-width) * 6);
 }
