@@ -21,11 +21,19 @@ footer a:hover {
 
 
 .more {
-   position: absolute;
-   top: 20px;
-   right: 20px;
-   padding: 10px 14px;
-   color: rgb(19, 19, 19);
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+    font-size: medium;
+
+    position: absolute;
+    color: rgb(19, 19, 19);
+    text-decoration: none;
+
+    top: 20px;
+    right: 20px;
+    padding: 10px 14px;
+}
+.more:hover {
+    text-decoration: underline;
 }
 
 @media (max-width: 600px) {
