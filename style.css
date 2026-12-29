@@ -1,12 +1,35 @@
-a {
+footer {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    padding: 10px 14px;
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 15px;
+    white-space: nowrap;
+    color: rgb(19, 19, 19);
+}
+footer a {
+    color: rgb(19, 19, 19);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+.more {
    position: absolute;
    top: 20px;
    right: 20px;
    padding: 10px 14px;
+   color: rgb(19, 19, 19);
 }
 
 @media (max-width: 600px) {
-  .a {
+  .more {
     top: 12px;
     right: 12px;
     font-size: 16px;
